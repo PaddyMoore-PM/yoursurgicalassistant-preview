@@ -1,0 +1,97 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f24059220.webp",
+   "files": [
+    "photo-f24059220-500.webp",
+    "photo-f24059220-960.webp",
+    "photo-f24059220-1280.webp",
+    "photo-f24059220.webp",
+    "photo-f24059220-780x975.webp"
+   ],
+   "id": "f24059220",
+   "alt": "Surgeons in the operating room",
+   "by": "Unknown photographer",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Surgeons_in_the_operating_room.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f29136996.webp",
+   "files": [
+    "photo-f29136996-500.webp",
+    "photo-f29136996-960.webp",
+    "photo-f29136996.webp"
+   ],
+   "id": "f29136996",
+   "alt": "Laparoscopic operating theatre",
+   "by": "Dr.jayesh amin",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Laparoscopic_operating_theatre.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f181483202.webp",
+   "files": [
+    "photo-f181483202-500.webp",
+    "photo-f181483202-960.webp",
+    "photo-f181483202.webp"
+   ],
+   "id": "f181483202",
+   "alt": "Surgical instrument arranged in a theatre",
+   "by": "Ibrahim Achiri",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Surgical_instrument_arranged_in_a_theatre.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f26583409.webp",
+   "files": [
+    "photo-f26583409-500.webp",
+    "photo-f26583409-960.webp",
+    "photo-f26583409.webp"
+   ],
+   "id": "f26583409",
+   "alt": "Surgical Instruments 01",
+   "by": "آرمین",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Surgical_Instruments_01.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f26059362.webp",
+   "files": [
+    "photo-f26059362-500.webp",
+    "photo-f26059362-960.webp",
+    "photo-f26059362.webp"
+   ],
+   "id": "f26059362",
+   "alt": "Operating table 01",
+   "by": "Saltanat ebli",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Operating_table_01.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f163110087.webp",
+   "files": [
+    "photo-f163110087-500.webp",
+    "photo-f163110087-960.webp",
+    "photo-f163110087.webp"
+   ],
+   "id": "f163110087",
+   "alt": "Circumcision instruments on green cloth in tray - centered",
+   "by": "Dan Bollinger",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Circumcision_instruments_on_green_cloth_in_tray_-_centered.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

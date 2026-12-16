@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-AU" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Surgical Assistant: a FRACS surgeon assisting on Melbourne private lists</title>
+<meta name="description" content="Dr Patrick Moore assists surgeons on private operating lists across Melbourne and bills the patient directly under his own provider number.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Surgical Assistant: a FRACS surgeon assisting on Melbourne private lists">
+<meta property="og:description" content="Dr Patrick Moore assists surgeons on private operating lists across Melbourne.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eeecea">
+<!-- <link rel="canonical" href="https://yoursurgicalassistant.com.au/"> : switch on once the site is live on the domain -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
+  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
+  --p-inv-bg: #333231; --p-inv-surface: #3e3d3c; --p-inv-ink: #eeecea; --p-inv-muted: #adaba9;
+  --p-inv-accent: #eeecea; --p-inv-accent-ink: #333231; --p-inv-action: #eeecea; --p-inv-action-ink: #333231;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Libre Franklin", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+  /* about: the portrait beside one detail photograph, two-up on the split's right column */
+  .about-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .about-pair > figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; }
+  .about-pair img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #about .t-label { margin: var(--s-6) 0 var(--s-3); }
+  #about .section-head + .t-label { margin-top: 0; }
+  /* about: the rest of the hospital list opens under its own row */
+  .more > summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; border-bottom: 1px solid var(--line); font-weight: 500; cursor: pointer; list-style: none; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary::after { content: "+"; font-size: 1.25em; line-height: 1; }
+  .more[open] > summary::after { content: "\2212"; }
+  .more > summary:hover { border-bottom-color: currentColor; }
+  .more:not([open]) > .rows { display: none; }
+  @media (min-width: 640px) { #about .rows > li { padding-block: var(--s-3); } .more > summary { min-height: 48px; } }
+  /* opened, the list may take the section past its one screen instead of running over the next */
+  #about:has(.more[open]) { height: auto; min-height: 100svh; }
+  @media (max-width: 1023px) { .about-pair { margin-top: var(--s-7); } .about-pair > figure { aspect-ratio: 1; } }
+  @media (max-width: 639px) { .about-pair { gap: var(--s-3); } }
+  /* the booking section's photograph under its text */
+  .book-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(640px, 100%); }
+  .book-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1023px) { .book-photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+</style>
+</head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-mega, close close-type, footer footer-dark, rhythm dark-band, buttons block, mark dots
+     palette three-stones (stone ground, olive accent: theatre linen and steel rather than hospital blue), type source-serif (host failed hero-lines)
+     moments: pinned-chapters on #how
+     photographs: every frame except the portrait is a Wikimedia Commons stand-in, to be replaced -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Your Surgical Assistant</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#how">Booking <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">For surgeons</p>
+              <a href="#how">How a booking works<span>Three steps, list to account</span></a>
+              <a href="#about">Hospitals<span>Where he's credentialled</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">For patients</p>
+              <a href="#patients">The assistant's account<span>Why it's billed separately</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#how">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f26583409-500.webp" alt="Clamps and forceps laid out on a green theatre drape" data-source="stand-in" data-subject="stand-in"></div>
+              <span class="t-card">Send the list</span>
+              <span class="t-small muted">Date, hospital and operations</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#patients">Patients</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#book">Book an assistant</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Surgical assistant for Melbourne surgeons</h1>
+        <p class="hero__lead">Dr Patrick Moore, FRACS, operated for 24 years before he moved to assisting. He bills your patient directly, so nothing is invoiced to your rooms.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#book">Book an assistant<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#how">See how booking works</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/img/photo-f24059220.webp" srcset="assets/img/photo-f24059220-500.webp 500w, assets/img/photo-f24059220-960.webp 960w, assets/img/photo-f24059220-1280.webp 1280w, assets/img/photo-f24059220.webp 1800w" sizes="(max-width: 1023px) 100vw, 50vw" width="1800" height="2687" alt="Two surgeons in caps and masks working at the operating table" style="--ly-pos: 50% 30%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
+        <div class="ly-float">
+          <div class="ly-float__row"><span>Credentialled</span><span>11 hospitals</span></div>
+          <div class="ly-float__title">Private hospitals in Melbourne and Geelong</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="how" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="how-h">How a booking works</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Your rooms send the list</h3>
+            <p>The date, hospital, start time and the operations booked, by email or through the form on this page.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f29136996.webp" srcset="assets/img/photo-f29136996-500.webp 500w, assets/img/photo-f29136996-960.webp 960w, assets/img/photo-f29136996.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="An empty operating theatre set up for laparoscopic surgery" width="1280" height="853" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>He confirms the list</h3>
+            <p>You get a yes or a no before the day. If the hospital needs a provider number or credentials for him, he sorts it out first.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f181483202.webp" srcset="assets/img/photo-f181483202-500.webp 500w, assets/img/photo-f181483202-960.webp 960w, assets/img/photo-f181483202.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Instruments set out on a sterile trolley before an operation" width="1280" height="1707" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>The assistant&rsquo;s own account</h3>
+            <p>Billed to the patient under his own provider number, with the fee explained in writing before surgery.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f26583409.webp" srcset="assets/img/photo-f26583409-500.webp 500w, assets/img/photo-f26583409-960.webp 960w, assets/img/photo-f26583409.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Clamps and forceps laid out on a green theatre drape" width="1280" height="853" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="about" aria-labelledby="about-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="about-h">Dr Patrick Moore, FRACS</h2>
+          <p>A bariatric and upper GI surgeon with 24 years of operating and 3,500 operations of his own. He now assists other surgeons on their private lists.</p>
+        </div>
+        <p class="t-label muted">Credentialled at 11 hospitals</p>
+        <ul class="rows">
+          <li><span class="rows__name">Epworth</span><span class="rows__value">Eastern, Richmond, Freemasons, Geelong</span></li>
+          <li><span class="rows__name">Knox Private</span><span class="rows__value">Wantirna</span></li>
+          <li><span class="rows__name">John Fawkner Private</span><span class="rows__value">Coburg</span></li>
+          <li><span class="rows__name">Melbourne Private</span><span class="rows__value">Parkville</span></li>
+          <li><span class="rows__name">Northpark Private</span><span class="rows__value">Bundoora</span></li>
+        </ul>
+        <details class="more">
+          <summary>3 other hospitals</summary>
+          <ul class="rows">
+            <li><span class="rows__name">La Trobe Private</span><span class="rows__value">Bundoora</span></li>
+            <li><span class="rows__name">Mulgrave Private</span><span class="rows__value">Mulgrave</span></li>
+            <li><span class="rows__name">Warringal Private</span><span class="rows__value">Heidelberg</span></li>
+          </ul>
+        </details>
+      </div>
+      <div class="about-pair span-6 start-7">
+        <figure><img src="assets/img/patrick-moore.jpg" alt="Dr Patrick Moore, smiling, in a grey suit and yellow tie" width="400" height="400" loading="lazy" data-source="client" data-subject="portrait"></figure>
+        <figure><img src="assets/img/photo-f163110087-960.webp" srcset="assets/img/photo-f163110087-960.webp 960w, assets/img/photo-f163110087.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Scissors, forceps and scalpel handles on a green cloth in a steel tray" width="1280" height="960" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="patients" aria-labelledby="patients-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="patients-h">Questions from patients</h2>
+          <p>About the assistant's account, which comes separately from your surgeon's.</p>
+        </div>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Why does my surgeon need an assistant?</h3><p>Many operations need a second surgeon at the table to hold, retract and help close. Your surgeon decides when one is needed.</p></div>
+        <div class="faq__item"><h3>Why is the assistant's bill separate?</h3><p>A surgical assistant is a doctor who bills in their own right, under their own Medicare provider number.</p></div>
+        <div class="faq__item"><h3>How much is the assistant's fee?</h3><p>It's usually about one fifth of your surgeon's fee for the operation. You get the figure in writing before surgery.</p></div>
+        <div class="faq__item"><h3>Does Medicare pay part of the assistant&rsquo;s fee?</h3><p>Yes. Medicare pays a rebate, and your health fund usually pays part as well. Any gap is shown on the estimate.</p></div>
+        <div class="faq__item"><h3>Do I see the assistant&rsquo;s fee before surgery?</h3><p>Yes. You get the estimate before the operation, and agreeing to it is your informed financial consent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="book-h">Book an assistant</h2>
+          <p>Send the list and he replies by email to confirm. For a list later the same day, say so in the operations box.</p>
+        </div>
+        <form class="form" action="https://formsubmit.co/mrpatrickmoore@hotmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/mrpatrickmoore@hotmail.com" data-sent="Your list is sent. A confirmation follows by email." data-failed="Not sent: the connection failed. Your list is still here; try again." novalidate>
+          <input type="hidden" name="_subject" value="Assistant booking request">
+          <input type="hidden" name="_template" value="table">
+          <div class="field"><label for="f-name">Surgeon or rooms</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Write the surgeon's name or the rooms' name.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like rooms@example.com.</p></div>
+          <div class="field"><label for="f-date">List date and start time</label>
+            <input id="f-date" name="date" type="text" autocomplete="off" required aria-describedby="f-date-err">
+            <p class="field__error" id="f-date-err" hidden>Write the day and the start time of the list.</p></div>
+          <div class="field"><label for="f-hospital">Hospital</label>
+            <input id="f-hospital" name="hospital" type="text" autocomplete="off" required aria-describedby="f-hospital-err">
+            <p class="field__error" id="f-hospital-err" hidden>Write the hospital the list is at.</p></div>
+          <div class="field field--full"><label for="f-ops">Operations booked, without patient names</label>
+            <input id="f-ops" name="operations" type="text" autocomplete="off" required aria-describedby="f-ops-err">
+            <p class="field__error" id="f-ops-err" hidden>Write the operations on the list, without patient names.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Book an assistant</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+      <figure class="book-photo span-6 start-7"><img src="assets/img/photo-f26059362.webp" srcset="assets/img/photo-f26059362-500.webp 500w, assets/img/photo-f26059362-960.webp 960w, assets/img/photo-f26059362.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="The base of an operating table under a blue drape" width="1280" height="962" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">An assistant for your next list</h2>
+        <p>Send the date, the hospital and the operations booked.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#book">Book an assistant<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Your Surgical Assistant</a>
+          <p class="footer__lede">Surgical assisting on private lists in Melbourne.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Surgeons</h3><ul><li><a href="#how">How a booking works</a></li><li><a href="#about">Hospitals</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Patients</h3><ul><li><a href="#patients">The assistant's account</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Your Surgical Assistant</span>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#book">Book an assistant</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
