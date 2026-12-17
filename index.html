@@ -63,7 +63,17 @@
   @media (max-width: 1023px) { .about-pair { margin-top: var(--s-7); } .about-pair > figure { aspect-ratio: 1; } }
   @media (max-width: 639px) { .about-pair { gap: var(--s-3); } }
   /* booking: what happens after the list is sent, beside the form */
+  .book-photo { margin: 0 0 var(--s-6); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; }
+  .book-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .book-after .rows { margin-top: var(--s-4); }
+  /* on a phone the photograph stands in for the rows, which repeat the three steps above */
+  @media (max-width: 639px) {
+    .book-after > :is(h3, .rows) { display: none; }
+    .book-photo { margin-bottom: 0; aspect-ratio: 1; }
+    /* the form and its photograph fill two phone screens: hold the section there, and start the next heading clear of its frame */
+    main > #book { min-height: calc(200svh - 2 * var(--nav-h)); }
+    main > #patients { padding-top: calc(var(--s-9) + var(--s-7)); }
+  }
   @media (max-width: 1023px) { .book-after { margin-top: var(--s-7); } }
   /* booking: fields that read as fields on the stone ground (3:1 edges), and a sent line that can't be missed */
   #book .field :is(input, textarea) { background: #f7f6f5; border-radius: var(--r-btn); caret-color: var(--p-accent); }
@@ -74,11 +84,8 @@
   @media (max-width: 639px) { .hero__patients { margin-top: var(--s-3); } }
   #book .field textarea { min-height: 88px; }
   #book .btn-row { align-items: center; }
-  /* on a phone the form runs to two screens: hold the section at two so the next heading stays out of its frame */
-  @media (max-width: 639px) { main > #book { min-height: calc(200svh - 2 * var(--nav-h)); } main > #patients { padding-top: calc(var(--s-10) + var(--s-6)); } }
   .hero__patients a { text-decoration: underline; text-underline-offset: 4px; }
   .ly-float__title { text-wrap: balance; }
-  @media (min-width: 1024px) { .hero--split .hero__text { align-self: center; } #about .about-pair { align-self: center; } }
   /* steps: numbered, because the order is the information */
   #how .mo-pc__steps { counter-reset: step; }
   #how .mo-pc__step { counter-increment: step; position: relative; border-left: 0; padding-left: var(--s-7); }
@@ -97,6 +104,7 @@
   }
   @media (max-width: 479px) { #about .rows__value { max-width: 20ch; } }
   #patients .faq p { max-width: 56ch; }
+  .footer__lede { line-height: 1.4; }
   /* the current section in the nav */
   .nav__link[aria-current="location"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
   html { scrollbar-color: color-mix(in oklab, var(--p-ink) 35%, transparent) var(--p-bg); }
@@ -159,7 +167,7 @@
             <figure class="mo-pc__visual"><img src="assets/img/photo-f29136996.webp" srcset="assets/img/photo-f29136996-500.webp 500w, assets/img/photo-f29136996-960.webp 960w, assets/img/photo-f29136996.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="An empty operating theatre set up for laparoscopic surgery" width="1280" height="853" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>He replies with a yes or a no</h3>
+            <h3>He confirms the list</h3>
             <p>You get a yes or a no before the day. If the hospital needs a provider number or credentials for him, he sorts it out first.</p>
             <figure class="mo-pc__visual"><img src="assets/img/photo-f181483202.webp" srcset="assets/img/photo-f181483202-500.webp 500w, assets/img/photo-f181483202-960.webp 960w, assets/img/photo-f181483202.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Instruments set out on a sterile trolley before an operation" width="1280" height="1707" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
           </li>
@@ -241,6 +249,7 @@
         </form>
       </div>
       <div class="book-after span-6 start-7">
+        <figure class="book-photo"><img src="assets/img/photo-f26059362-960.webp" srcset="assets/img/photo-f26059362-500.webp 500w, assets/img/photo-f26059362-960.webp 960w, assets/img/photo-f26059362.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="The base of an operating table under a blue drape" width="1280" height="962" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
         <h3 class="t-card">After you send the list</h3>
         <ul class="rows">
           <li><p>He replies by email with a yes or a no before the day.</p></li>
