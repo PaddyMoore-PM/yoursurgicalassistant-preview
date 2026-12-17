@@ -76,8 +76,19 @@
   }
   @media (max-width: 1023px) { .book-after { margin-top: var(--s-7); } }
   /* booking: fields that read as fields on the stone ground (3:1 edges), and a sent line that can't be missed */
-  #book .field :is(input, textarea) { background: #f7f6f5; border-radius: var(--r-btn); caret-color: var(--p-accent); }
-  #book .field :is(input, textarea):not([aria-invalid="true"]) { border-color: #85827e; }
+  #book .field :is(input:not([type="checkbox"]), select, textarea) { background-color: #f7f6f5; border-radius: var(--r-btn); caret-color: var(--p-accent); }
+  #book .field :is(input:not([type="checkbox"]), select, textarea):not([aria-invalid="true"]) { border-color: #85827e; }
+  #book .field select { appearance: none; padding-right: var(--s-7); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' fill='none' stroke='%23333231' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px; }
+  #book .field { align-content: start; }
+  #book input[type="date"] { cursor: pointer; }
+  /* booking: specialty tick boxes, each row a full tap target; "Other" opens a box to write in */
+  #book .specs { border: 0; margin: 0; padding: 0; min-width: 0; }
+  #book .specs legend { padding: 0; margin-bottom: var(--s-2); }
+  #book .ticks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
+  #book .tick { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; font: 400 var(--t-body)/1.3 var(--font-text); cursor: pointer; }
+  #book .tick input { flex: none; width: 22px; height: 22px; margin: 0; padding: 0; accent-color: var(--p-accent); cursor: pointer; }
+  #book .other { display: grid; gap: var(--s-2); margin-top: var(--s-2); }
+  #book .other[hidden] { display: none; }
   #book .form__status:not(:empty) { font-size: var(--t-body); font-weight: 500; padding: var(--s-3) var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-btn); }
   /* hero: the patients' route, and the fact card as one balanced sentence */
   .hero__patients { margin-top: var(--s-5); }
@@ -162,8 +173,8 @@
         <h2 id="how-h">How a booking works</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>Your rooms send the list</h3>
-            <p>The date, hospital, start time and the operations booked, by email or through the form on this page.</p>
+            <h3>Your rooms send the booking</h3>
+            <p>The date, start time, hospital and specialty, through the form on this page.</p>
             <figure class="mo-pc__visual"><img src="assets/img/photo-f29136996.webp" srcset="assets/img/photo-f29136996-500.webp 500w, assets/img/photo-f29136996-960.webp 960w, assets/img/photo-f29136996.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="An empty operating theatre set up for laparoscopic surgery" width="1280" height="853" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
           </li>
           <li class="mo-pc__step">
@@ -218,9 +229,9 @@
       <div class="span-5">
         <div class="section-head">
           <h2 id="book-h">Book an assistant</h2>
-          <p>Send the list and he replies by email to confirm. For a list later the same day, add a phone number.</p>
+          <p>Send the date and hospital, and he replies by email to confirm. For a list later the same day, add a phone number.</p>
         </div>
-        <form class="form" action="https://formsubmit.co/mrpatrickmoore@hotmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/mrpatrickmoore@hotmail.com" data-sent="Your list is sent. He replies by email with a yes or a no." data-failed="Not sent: the connection failed. Your list is still here; try again." novalidate>
+        <form class="form" action="https://formsubmit.co/mrpatrickmoore@hotmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/mrpatrickmoore@hotmail.com" data-sent="Your booking is sent. He replies by email with a yes or a no." data-failed="Not sent: the connection failed. Your booking is still here; try again." novalidate>
           <input type="hidden" name="_subject" value="Assistant booking request">
           <input type="hidden" name="_template" value="table">
           <div class="field"><label for="f-name">Surgeon&rsquo;s name</label>
@@ -233,24 +244,43 @@
             <input id="f-date" name="date" type="date" required aria-describedby="f-date-err">
             <p class="field__error" id="f-date-err" hidden>Choose the date of the list.</p></div>
           <div class="field"><label for="f-start">Start time</label>
-            <input id="f-start" name="start_time" type="time" step="900" required aria-describedby="f-start-err">
-            <p class="field__error" id="f-start-err" hidden>Write the start time of the list.</p></div>
+            <select id="f-start" name="start_time" required aria-describedby="f-start-err"><option value="">Choose a time</option><option>7:00 am</option><option>7:30 am</option><option>8:00 am</option><option>8:30 am</option><option>9:00 am</option><option>9:30 am</option><option>10:00 am</option><option>10:30 am</option><option>11:00 am</option><option>11:30 am</option><option>12:00 pm</option><option>12:30 pm</option><option>1:00 pm</option><option>1:30 pm</option><option>2:00 pm</option><option>2:30 pm</option><option>3:00 pm</option><option>3:30 pm</option><option>4:00 pm</option><option>4:30 pm</option><option>5:00 pm</option><option>5:30 pm</option><option>6:00 pm</option></select>
+            <p class="field__error" id="f-start-err" hidden>Choose the start time of the list.</p></div>
           <div class="field"><label for="f-hospital">Hospital</label>
-            <input id="f-hospital" name="hospital" type="text" list="f-hospitals" autocomplete="off" required aria-describedby="f-hospital-err">
-            <p class="field__error" id="f-hospital-err" hidden>Write the hospital the list is at.</p>
-            <datalist id="f-hospitals"><option value="Epworth Eastern"><option value="Epworth Richmond"><option value="Epworth Freemasons"><option value="Epworth Geelong"><option value="Knox Private"><option value="John Fawkner Private"><option value="Melbourne Private"><option value="Northpark Private"><option value="La Trobe Private"><option value="Mulgrave Private"><option value="Warringal Private"></datalist></div>
+            <select id="f-hospital" name="hospital" required aria-describedby="f-hospital-err"><option value="">Choose a hospital</option><option>Epworth Eastern</option><option>Epworth Freemasons</option><option>Epworth Geelong</option><option>Epworth Richmond</option><option>John Fawkner Private</option><option>Knox Private</option><option>La Trobe Private</option><option>Melbourne Private</option><option>Mulgrave Private</option><option>Northpark Private</option><option>Warringal Private</option><option value="Other">Other</option></select>
+            <p class="field__error" id="f-hospital-err" hidden>Choose the hospital the list is at.</p>
+            <div class="other" id="f-hospital-more" hidden><label for="f-hospital-other">Which hospital?</label>
+              <input id="f-hospital-other" name="hospital_other" type="text" autocomplete="off" required disabled aria-describedby="f-hospital-other-err">
+              <p class="field__error" id="f-hospital-other-err" hidden>Write the name of the hospital.</p></div></div>
           <div class="field"><label for="f-phone">Phone (optional)</label>
             <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-          <div class="field field--full"><label for="f-ops">Operations booked, without patient names</label>
-            <textarea id="f-ops" name="operations" rows="3" autocomplete="off" required aria-describedby="f-ops-err"></textarea>
-            <p class="field__error" id="f-ops-err" hidden>Write the operations on the list, without patient names.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Send the list</button><span class="t-small muted">The list goes to Dr Moore by email.</span></div>
+          <fieldset class="field field--full specs"><legend>Specialty (tick all that apply)</legend>
+            <div class="ticks">
+              <label class="tick"><input type="checkbox" name="specialty[]" value="General surgery" id="f-spec" aria-describedby="f-spec-err"><span>General surgery</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Upper GI and bariatric"><span>Upper GI and bariatric</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Colorectal"><span>Colorectal</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Breast and endocrine"><span>Breast and endocrine</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Orthopaedics"><span>Orthopaedics</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Spine and neurosurgery"><span>Spine and neurosurgery</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Gynaecology"><span>Gynaecology</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Urology"><span>Urology</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Plastics"><span>Plastics</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="ENT, head and neck"><span>ENT, head and neck</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Vascular"><span>Vascular</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Cardiothoracic"><span>Cardiothoracic</span></label>
+              <label class="tick"><input type="checkbox" name="specialty[]" value="Other" id="f-spec-o"><span>Other</span></label>
+            </div>
+            <p class="field__error" id="f-spec-err" hidden>Tick at least one specialty.</p>
+            <div class="other" id="f-spec-more" hidden><label for="f-spec-other">Other specialty</label>
+              <textarea id="f-spec-other" name="specialty_other" rows="2" autocomplete="off" required disabled aria-describedby="f-spec-other-err"></textarea>
+              <p class="field__error" id="f-spec-other-err" hidden>Write the specialty.</p></div></fieldset>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Send the booking</button><span class="t-small muted">The booking goes to Dr Moore by email.</span></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
       </div>
       <div class="book-after span-6 start-7">
         <figure class="book-photo"><img src="assets/img/photo-f26059362-960.webp" srcset="assets/img/photo-f26059362-500.webp 500w, assets/img/photo-f26059362-960.webp 960w, assets/img/photo-f26059362.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="The base of an operating table under a blue drape" width="1280" height="962" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
-        <h3 class="t-card">After you send the list</h3>
+        <h3 class="t-card">After you send the booking</h3>
         <ul class="rows">
           <li><p>He replies by email with a yes or a no before the day.</p></li>
           <li><p>If the hospital needs a provider number or credentials for him, he sorts it out first.</p></li>
@@ -283,7 +313,7 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">An assistant for your next list</h2>
-        <p>Send the date, the hospital and the operations booked.</p>
+        <p>Send the date, the hospital and the specialty.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#book">Book an assistant<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -312,6 +342,32 @@
 (() => {
   const d = document.getElementById('f-date');
   if (d) { const n = new Date(); d.min = new Date(n - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  // the calendar opens from a tap anywhere on the date, not only on its icon
+  if (d && d.showPicker) d.addEventListener('click', () => { try { d.showPicker(); } catch {} });
+  const form = document.querySelector('#book form'), $ = id => document.getElementById(id);
+  const hosp = $('f-hospital'), spec = $('f-spec'), specOther = $('f-spec-o');
+  const ticked = () => [...form.querySelectorAll('[name="specialty[]"]:checked')].map(b => b.value);
+  const open = (box, field, on) => { $(box).hidden = !on; $(field).disabled = !on; };
+  const sync = () => {
+    open('f-hospital-more', 'f-hospital-other', hosp.value === 'Other');
+    open('f-spec-more', 'f-spec-other', specOther.checked);
+    spec.setCustomValidity(ticked().length ? '' : 'Tick at least one specialty.');
+  };
+  form.addEventListener('change', e => {
+    sync();
+    if (e.target.name === 'specialty[]' && e.target !== spec && spec.validity.valid && spec.getAttribute('aria-invalid') === 'true') spec.dispatchEvent(new Event('input'));
+    if (e.target === hosp && hosp.value === 'Other') $('f-hospital-other').focus();
+    if (e.target === specOther && specOther.checked) $('f-spec-other').focus();
+  });
+  form.addEventListener('reset', () => setTimeout(sync));
+  // the email gets one hospital line and one specialty line, with whatever was written under Other
+  form.addEventListener('formdata', ({ formData: f }) => {
+    const h = (f.get('hospital_other') || '').trim(), o = (f.get('specialty_other') || '').trim();
+    if (h) f.set('hospital', h);
+    f.set('specialty', f.getAll('specialty[]').map(v => v === 'Other' && o ? `Other: ${o}` : v).join(', '));
+    ['hospital_other', 'specialty_other', 'specialty[]'].forEach(k => f.delete(k));
+  });
+  sync();
   if (!('IntersectionObserver' in window)) return;
   const bar = document.querySelector('.actionbar'), book = document.getElementById('book');
   if (bar && book) new IntersectionObserver(([e]) => bar.toggleAttribute('hidden', e.isIntersecting), { rootMargin: '0px 0px -64px 0px' }).observe(book);
